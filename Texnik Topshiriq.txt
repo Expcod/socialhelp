@@ -1,0 +1,142 @@
+TEXNIK TOPSHIRIQ (TZ)
+Loyiha nomi: “Ijtimoiy yordamga muhtoj oilalarni ro‘yxatga olish va yordamni boshqarish tizimi”
+Tizim turi: Web-based Information System
+Texnologiya: Backend — Python Django Rest Framework; Frontend — React / Next.js (yoki talabga ko‘ra boshqa framework); DB — SQLite3
+Buyurtmachi: Ijtimoiy himoya sohasidagi hududiy tashkilot / mahalla tizimi
+Ijrochi: Dasturiy ta’minot ishlab chiquvchi jamoa (Backend, Frontend, DevOps, QA)
+1. Loyiha maqsadi
+Loyihaning asosiy maqsadi — ijtimoiy yordamga muhtoj oilalarni yagona elektron reyestrga kiritish, ularning ijtimoiy holatini baholash, arizalarni avtomatlashtirilgan tartibda boshqarish, yordam turlarini belgilash va taqsimlash jarayonini raqamlashtirish orqali shaffof, tezkor va nazorat qilinadigan boshqaruv tizimini yaratish.
+2. Tizimning umumiy tavsifi
+Tizim ijtimoiy xodimlar, mahalla raislari, tuman ijtimoiy bo‘limi mutaxassislari va markaziy idoralar uchun yagona platforma bo‘lib xizmat qiladi. Har bir foydalanuvchi o‘z roli doirasida ma’lumot ko‘rish yoki boshqarish imkoniyatiga ega bo‘ladi. Tizim yordamida arizalarni qayd etish, tekshirish, tasdiqlash, yordam turini biriktirish, monitoring qilish va natijalarni tahlil qilish jarayonlari avtomatlashtiriladi.
+3. Tizim arxitekturasi
+1.	Backend: Django Rest Framework
+2.	Database: SQLite3 (lokal ishga tushirish uchun)
+3.	Frontend: React yoki Next.js (SPA/SSR qo‘llovi)
+4.	Authentication: JWT
+5.	Deployment: Lokal server orqali ishga tushirish
+6.	Integration: ID карта API, statistika yoki soliq tizimi API (agar talab bo‘lsa)
+7.	Logging: DRF Logging + Sentry
+8.	Storage: Cloud (S3 yoki lokal MinIO)
+4. Foydalanuvchilar roli va huquqlari
+4.1. Mahalla Xodimi
+1.	Oila arizalarini ro‘yxatga oladi
+2.	Oila ma’lumotlarini kiritadi va tekshiradi
+3.	Uy sharoitini tekshirish dalolatnomasini yuklaydi
+4.	Oila holati haqida dastlabki baho beradi
+5.	Tuman bo‘limiga arizani yuboradi
+4.2. Tuman Ijtimoiy Bo‘lim Xodimi
+1.	Mahalladan kelgan arizalarni ko‘rib chiqadi
+2.	Oila holatini avtomatik scoring natijasini tasdiqlaydi yoki rad etadi
+3.	Yordam turini biriktiradi
+4.	Yordam tarixi va statistikani yuritadi
+4.3. Viloyat/Yuqori daraja Administratorlari
+1.	Tizim ustidan umumiy nazorat
+2.	Yordam turlari, mezonlar va scoring formula sozlamalari
+3.	Foydalanuvchilarni yaratish, rollarni boshqarish
+4.4. Fuqaro (Ixtiyoriy)
+1.	Onlayn ariza topshirish
+2.	Arizasi holatini kuzatish (status)
+
+
+5. Tizimning asosiy funksional talablari
+5.1. Ariza bilan ishlash moduli
+1.	Yangi ariza yaratish (mahalla yoki fuqaro orqali)
+2.	Ariza holati jarayonlari: Yangi → Tekshiruvda → Tasdiqlashda → Yordam tayinlandi → Yordam yetkazildi → Yopildi
+3.	Har bir ariza bo‘yicha barcha tarixiy o‘zgarishlarni log qilish
+4.	Arizalarga fayl biriktirish (uy sharoiti foto/video/xujjatlar)
+5.2. Oila ma’lumotlari reyestri
+1.	Har bir oila uchun shaxsiy kartochka
+2.	Oila tarkibi, daromadlari, yashash sharoiti, nogironlik, moliyaviy holat
+3.	Ma’lumotlar avtomatik validatsiyasi
+4.	Oila tarixini ko‘rish (oldingi yordamlar, arizalar, o‘zgarishlar)
+5.3. Scoring (Ehtiyoj darajasini baholash)
+1.	Oila holatini baholash uchun ball tizimi:
+	Daromadlar
+	Uy sharoiti
+	A’zolar soni
+	Nogironlik mavjudligi
+	Qarzdorlik holati
+	Yagona ota-onalik
+	Boshqa mezonlar
+2.	Scoring formula sozlanadigan bo‘lishi kerak
+3.	Yakuniy natija asosida yordam kategoriyasi belgilanishi
+
+
+5.4. Yordam turlari moduli
+1.	Yordam turini yaratuvchi modul: moddiy yordam, oziq-ovqat, moliyaviy yordam, vaqtinchalik yordam va h.k.
+2.	Har bir yordam turi uchun shartlar va mezonlar
+3.	Yordam qabul qiluvchi oilaga biriktirilishi
+4.	Yordam tarixi saqlanishi
+5.5. Monitoring va Audit
+1.	Yordamning yetkazilganligini tasdiqlash
+2.	GPS-taglangan foto yuklash imkoniyati (ixtiyoriy)
+3.	Har bir yordam bo‘yicha dalolatnoma
+4.	To‘liq audit tizimi: kim, qachon, qaysi amalni bajargani
+5.6. Analitika va Grafik Dashboard
+1.	Tuman va viloyat kesimida statistik hisobotlar
+2.	Real vaqt grafikalari:
+	Yangi arizalar soni
+	Tasdiqlangan arizalar
+	Yordam oluvchilar soni
+	Yordam turlari bo‘yicha statistikalar
+3.	Excel/PDF eksport imkoniyati
+5.7. Shikoyatlar moduli (fuqaro uchun)
+1.	Shikoyat yuborish
+2.	Shikoyat holatini kuzatish
+3.	Xodimlar tomonidan shikoyatga rasmiy javob berish
+5.8. Xavfsizlik talablari
+1.	Har bir API endpoint uchun role-based ruxsat
+2.	JWT Authentication
+3.	Ma’lumotlar shifrlanishi
+4.	Audit log majburiy
+5.	Xodimlar faolligini cheklash (failed attempts lock)
+6. Nofunksional talablar
+6.1. Ishlash unumdorligi
+	Tizim bir vaqtning o‘zida 500+ aktiv foydalanuvchilar uchun barqaror ishlashi kerak
+	API javob vaqti — 200 ms dan oshmasligi maqsad qilingan
+6.2. Skalalanuvchanlik
+	Mikroservisga kengaytirish imkoniyati
+	Kelajakda konteynerlashga moslash imkoniyati
+6.3. Ishonchlilik
+	Ma’lumotlar yo‘qolmasligi
+	Har 24 soatda avtomatik backup
+6.4. UX/UI talablar
+	Minimalistik dizayn
+	Mobil versiyaga mos
+	Aksessibilitet: katta matn, kontrast, oson navigatsiya
+7. Integratsiya talablari
+	ID-karta tizimi (shaxsni tasdiqlash uchun)
+	Statistika agentligi API (oila soni, demografik ma’lumotlar)
+	Soliq qo‘mitasi API (daromad tasdiqlash) — kerak bo‘lsa
+	SMS Gateway (ariza holatini SMS orqali yuborish)
+8. Testlash talablari
+	Unit testlar (80% coverage)
+	API testlar
+	Load test
+	Security test (SQL Injection, XSS, CSRF)
+	UAT (User Acceptance Testing)
+9. Tizim topshirish mezonlari (Acceptance Criteria)
+Tizim topshirilgan hisoblanadi agar:
+1.	Barcha asosiy modullar to‘liq ishlayotgan bo‘lsa
+2.	Rollar bo‘yicha ruxsatlar to‘g‘ri ishlasa
+3.	Dashboardda real vaqt statistikasi ko‘rsatilsa
+4.	Scoring tizimi sozlanadigan bo‘lsa
+5.	Har bir oila uchun shaxsiy profil ishlasa
+6.	Yordam turlari yaratilsa va oilaga biriktirilsa
+7.	Shikoyat moduli to‘liq ishlasa
+8.	Barcha API testlardan muvaffaqiyatli o‘tgan bo‘lsa
+9.	Hujjatlar:
+	API Documentation
+	Admin qo‘llanma
+	Foydalanuvchi qo‘llanmasi
+	Texnik hujjat mavjud bo‘lsa
+10. Loyiha bosqichlari (High-level Roadmap)
+1.	Tahlil va talablar yig‘ish — 1–2 hafta
+2.	Arxitektura va DB dizayn — 1 hafta
+3.	Backend API — 4 hafta
+4.	Frontend — 4–5 hafta
+5.	Integratsiyalar — 1 hafta
+6.	Testlash — 2 hafta
+7.	Deploy — 1 hafta
+Umumiy davomiylik: 12–14 hafta
+
